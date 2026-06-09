@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Plataforma LB Fitness & Wellness — Nélio Ernani</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c0c;--s1:#141414;--s2:#1c1c1c;--s3:#242424;--gold:#c8a96e;--gold2:#dfc28a;--teal:#5bb8c4;--rose:#c46b6b;--green:#6bbf8e;--txt:#e8e5de;--muted:#6a6a6a;--muted-light:#999999;--border:rgba(200,169,110,.18);--r:8px;--r-sm:6px;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");opacity:.5;}
+.page{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:0 16px 100px;}
+.header{padding:32px 0 0;border-bottom:1px solid var(--border);margin-bottom:24px;text-align:center;}
+.platform-name{font-family:'Playfair Display',serif;font-size:clamp(1.74rem,4.8vw,2.4rem);font-weight:700;color:var(--txt);line-height:1.1;letter-spacing:-.3px;}
+.platform-name em{font-style:italic;color:var(--gold);}
+.platform-sub{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-top:10px;display:block;}
+.resp-line{font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:1.5px;color:var(--muted);display:block;margin-top:24px;padding-bottom:8px;}
+.resp-line em{font-style:normal;color:var(--muted-light);font-weight:400;}
+.client-block{margin-bottom:22px;}
+.client-for{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.client-names{font-family:'Playfair Display',serif;font-size:clamp(0.8rem,2.8vw,1.04rem);font-weight:400;color:var(--txt);margin-bottom:10px;}
+.client-names em{font-style:italic;color:var(--gold);}
+.sci-line{font-size:10px;color:var(--muted);line-height:1.8;}
+.sci-line strong{color:var(--muted-light);font-weight:400;}
+.stat-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;}
+.stat-pill{background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:11px;color:var(--muted);}
+.stat-pill b{color:var(--gold);font-weight:500;}
+.nav-area{position:sticky;top:0;z-index:100;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--border);margin-bottom:26px;}
+.nav-top{display:flex;gap:6px;margin-bottom:8px;}
+.nav-days{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;}
+.nav-days::-webkit-scrollbar{height:0;}
+.nbtn{background:var(--s2);border:1px solid var(--border);border-radius:var(--r-sm);padding:7px 13px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:400;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:5px;}
+.nbtn:hover{border-color:var(--gold);color:var(--gold2);}
+.nbtn.on{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:500;}
+.nbtn .day-no{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;line-height:1;}
+.nbtn.on .day-no{color:var(--bg);}
+.nbtn .day-label{font-size:10px;line-height:1.2;}
+.panel{display:none;animation:fadeUp .3s ease;}
+.panel.on{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.day-hero{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:16px;display:flex;align-items:flex-start;gap:14px;}
+.day-no-big{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:700;color:var(--gold);opacity:.22;line-height:1;flex-shrink:0;user-select:none;}
+.day-info .d-eyebrow{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:5px;}
+.day-info h2{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--txt);line-height:1.15;}
+.day-info h2 em{font-style:italic;color:var(--gold);}
+.day-info .d-focus{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;}
+.time-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+.tc{background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:4px 11px;font-size:10px;color:var(--muted);}
+.tc b{color:var(--txt);font-weight:500;}
+.block{border-radius:var(--r);border:1px solid var(--border);margin-bottom:14px;overflow:hidden;}
+.block-header{display:flex;align-items:center;gap:10px;padding:13px 16px;background:var(--s2);border-bottom:1px solid var(--border);}
+.block-icon{font-size:1rem;}
+.block-title{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:500;}
+.block-sub{font-size:10px;color:var(--muted);margin-left:auto;}
+.ex-row{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.04);display:grid;grid-template-columns:52px 1fr;gap:12px;transition:background .15s;}
+.ex-row:last-child{border-bottom:none;}
+.ex-row:hover{background:rgba(212,168,67,.04);}
+.ex-num{display:flex;align-items:flex-start;justify-content:center;padding-top:2px;}
+.num-badge{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--gold);background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.2);border-radius:8px;width:44px;height:40px;display:flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0;letter-spacing:-.5px;}
+.ex-name{font-family:'DM Sans',sans-serif;font-weight:500;font-size:.88rem;color:var(--txt);display:block;margin-bottom:4px;}
+.ex-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
+.etag{font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:var(--s3);}
+.etag-c{color:var(--teal);}.etag-iso{color:var(--green);}.etag-warn{color:var(--rose);}.etag-core{color:var(--teal);}.etag-sport{color:#b88cdf;}
+.ex-desc{font-size:.78rem;color:var(--muted);line-height:1.55;}
+.ex-desc em{color:var(--txt);font-style:normal;}
+.ex-stats{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.es-pill{background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:10px;display:flex;align-items:center;gap:4px;}
+.es-label{color:var(--muted);font-size:9px;letter-spacing:.5px;}
+.es-val{color:var(--txt);font-weight:500;}
+.es-cad{color:var(--muted);font-size:9px;letter-spacing:.3px;}
+.es-cad-val{color:var(--muted-light);font-weight:500;font-size:9px;}
+.int-go{background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:9px;font-weight:500;color:var(--gold);letter-spacing:.5px;}
+.int-wait{background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:9px;font-weight:500;color:var(--muted-light);letter-spacing:.5px;}
+.mob-row{padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.04);display:grid;grid-template-columns:52px 1fr;gap:12px;}
+.mob-row:last-child{border-bottom:none;}
+.mob-code{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--gold2);background:rgba(240,201,122,.1);border:1px solid rgba(240,201,122,.2);border-radius:8px;width:44px;height:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mob-name{font-family:'DM Sans',sans-serif;font-weight:500;font-size:.88rem;color:var(--txt);display:block;margin-bottom:4px;}
+.mob-desc{font-size:.77rem;color:var(--muted);line-height:1.55;}
+.mob-meta{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;}
+.mob-pill{background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:3px 10px;font-size:9px;color:var(--muted-light);font-weight:500;}
+.aero-block{background:linear-gradient(135deg,rgba(91,184,196,.07) 0%,rgba(212,168,67,.04) 100%);border:1px solid rgba(91,184,196,.2);border-radius:var(--r);padding:18px;margin-bottom:14px;}
+.aero-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.aero-icon{font-size:1.2rem;}
+.aero-title{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--teal);}
+.aero-zone{font-size:10px;color:var(--muted);background:rgba(91,184,196,.1);border:1px solid rgba(91,184,196,.2);border-radius:20px;padding:2px 10px;margin-left:auto;}
+.aero-desc{font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:12px;}
+.aero-desc strong{color:var(--txt);}
+.aero-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+@media(max-width:420px){.aero-opts{grid-template-columns:1fr;}}
+.aero-opt{background:var(--s2);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;}
+.ao-icon{font-size:1.1rem;display:block;margin-bottom:4px;}
+.ao-name{font-size:11px;font-weight:500;color:var(--txt);display:block;margin-bottom:2px;}
+.ao-desc{font-size:10px;color:var(--muted);line-height:1.35;}
+.alert-box{background:rgba(196,107,107,.08);border:1px solid rgba(196,107,107,.2);border-radius:var(--r);padding:16px 18px;margin-bottom:14px;}
+.alert-box h4{color:var(--rose);font-size:.82rem;font-weight:500;margin-bottom:8px;letter-spacing:.3px;}
+.alert-box ul{padding-left:16px;}
+.alert-box li{font-size:.78rem;color:var(--muted);line-height:1.6;margin-bottom:3px;}
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+@media(max-width:400px){.ov-grid{grid-template-columns:1fr;}}
+.ov-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px;}
+.ov-day-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:5px;}
+.ov-day-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--gold);opacity:.3;line-height:1;display:block;margin-bottom:2px;}
+.ov-title{font-family:'DM Serif Display',serif;font-size:.95rem;color:var(--txt);margin-bottom:4px;}
+.ov-focus{font-size:.74rem;color:var(--muted);line-height:1.4;}
+.ov-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+.ov-tag{font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;background:var(--s3);border:1px solid var(--border);color:var(--gold);border-radius:3px;}
+.prin-list{margin-bottom:14px;}
+.prin-item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid rgba(212,168,67,.08);align-items:flex-start;}
+.prin-item:last-child{border:none;}
+.prin-dot{width:5px;height:5px;min-width:5px;background:var(--gold);border-radius:50%;margin-top:6px;}
+.prin-text{font-size:.8rem;color:var(--muted);line-height:1.6;}
+.prin-text strong{color:var(--txt);font-weight:500;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+@media(max-width:400px){.info-grid{grid-template-columns:1fr;}}
+.info-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:14px;}
+.ic-label{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;display:block;}
+.ic-val{font-size:.8rem;color:var(--txt);line-height:1.45;}
+.clin-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px;}
+.clin-card h4{font-size:.82rem;font-weight:500;margin-bottom:12px;letter-spacing:.3px;}
+.clin-card h4.rose{color:var(--rose);}.clin-card h4.green{color:var(--green);}
+.clin-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);align-items:flex-start;}
+.clin-item:last-child{border:none;}
+.ci-num{min-width:22px;height:22px;background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--gold);font-weight:600;flex-shrink:0;}
+.ci-body{font-size:.77rem;color:var(--muted);line-height:1.6;}
+.ci-body strong{color:var(--txt);font-weight:500;display:block;margin-bottom:2px;}
+.prog-wrap{overflow-x:auto;margin:10px 0;}
+.prog-tbl{width:100%;border-collapse:collapse;font-size:.73rem;}
+.prog-tbl th{background:var(--s2);color:var(--gold);font-weight:500;padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;}
+.prog-tbl td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--muted);vertical-align:top;line-height:1.5;}
+.prog-tbl tr:last-child td{border-bottom:none;}
+.source{font-size:.72rem;color:var(--muted);line-height:1.6;opacity:.7;padding:12px 0;}
+.btt{position:fixed;bottom:24px;right:18px;z-index:999;background:var(--s2);color:var(--gold);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;border:1px solid var(--border);opacity:0;transition:opacity .3s;box-shadow:0 4px 20px rgba(0,0,0,.4);}
+.btt.vis{opacity:1;}
+.blk-divider{display:flex;align-items:center;gap:10px;margin:6px 0;}
+.blk-div-line{flex:1;height:1px;background:var(--border);}
+.blk-div-txt{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.phase-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(91,184,196,.1);border:1px solid rgba(91,184,196,.25);border-radius:20px;padding:4px 12px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:14px;}
+.phase-badge strong{color:var(--teal);font-weight:600;}
+</style>
+</head>
+<body>
+<div class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+<div class="page">
+<div class="header">
+  <div class="platform-name">Plataforma <em>LB</em><br>Fitness &amp; Wellness</div>
+  <span class="platform-sub">Saúde &nbsp;·&nbsp; Performance &nbsp;·&nbsp; Longevidade</span>
+  <span class="resp-line">Responsável Técnico &nbsp;<em>Luã Brizolla</em>&nbsp; · &nbsp;CREF 2764 · G/AL</span>
+</div>
+<div class="client-block">
+  <div class="client-for">Planejamento exclusivo para</div>
+  <div class="client-names"><em>Nélio Ernani</em></div>
+  <div class="sci-line">Programação completa para <strong>4</strong> dias semanais, baseada nas diretrizes de: <strong>ACSM</strong> (2022–2026) · <strong>NSCA</strong> (2024) · <strong>JOSPT CPG</strong> (2024) · <strong>Dr. Brad Schoenfeld</strong> — Science and Development of Muscle Hypertrophy, 2ª ed. (2021) · <strong>Frontiers in Sports and Active Living</strong> (2024–2025)</div>
+  <div class="stat-row">
+    <span class="stat-pill"><b>4</b> dias/semana</span>
+    <span class="stat-pill"><b>60–75 min</b>/sessão</span>
+    <span class="stat-pill"><b>24</b> semanas de ciclo</span>
+    <span class="stat-pill">🩺 Postura Sway-back · Estiramento de Panturrilha (recuperação)</span>
+  </div>
+</div>
+<div class="nav-area" id="navArea">
+  <div class="nav-top">
+    <button class="nbtn on" onclick="go('ov',this)">Visão Geral</button>
+    <button class="nbtn" onclick="go('clin',this)">Protocolos Clínicos</button>
+  </div>
+  <div class="nav-days">
+    <button class="nbtn" onclick="go('seg',this)"><span class="day-no">01</span><span class="day-label">Segunda<br>Full Body A</span></button>
+    <button class="nbtn" onclick="go('ter',this)"><span class="day-no">02</span><span class="day-label">Terça<br>Full Body B</span></button>
+    <button class="nbtn" onclick="go('sex',this)"><span class="day-no">03</span><span class="day-label">Sexta<br>Full Body C</span></button>
+    <button class="nbtn" onclick="go('sab',this)"><span class="day-no">04</span><span class="day-label">Sábado<br>Full Body D</span></button>
+  </div>
+</div>
+<div id="ov" class="panel on">
+  <div class="ov-grid">
+    <div class="ov-card"><span class="ov-day-num">01</span><span class="ov-day-label">Segunda-feira</span><div class="ov-title">Full Body A — Empurrar + Puxar</div><div class="ov-focus">Peito · Costas · Glúteo · Quadríceps · Ombro · Tríceps · Core Anti-rotação</div><div class="ov-tags"><span class="ov-tag">Hipertrofia</span><span class="ov-tag">Multiarticular</span><span class="ov-tag">Altinha</span></div></div>
+    <div class="ov-card"><span class="ov-day-num">02</span><span class="ov-day-label">Terça-feira</span><div class="ov-title">Full Body B — Puxar + Equilíbrio</div><div class="ov-focus">Costas · Posterior de Coxa · Glúteo · Bíceps · Ombro Posterior · Core</div><div class="ov-tags"><span class="ov-tag">Hipertrofia</span><span class="ov-tag">Propriocepção</span><span class="ov-tag">Equilíbrio</span></div></div>
+    <div class="ov-card"><span class="ov-day-num">03</span><span class="ov-day-label">Sexta-feira</span><div class="ov-title">Full Body C — Potência + Sport-Specific</div><div class="ov-focus">Corpo Todo · Quadril Explosivo · Coordenação · Core · Panturrilha progressiva</div><div class="ov-tags"><span class="ov-tag">Potência</span><span class="ov-tag">Sport-specific</span><span class="ov-tag">Altinha</span></div></div>
+    <div class="ov-card"><span class="ov-day-num">04</span><span class="ov-day-label">Sábado</span><div class="ov-title">Full Body D — Volume &amp; Longevidade</div><div class="ov-focus">Corpo Todo · Empurrar + Puxar · Bíceps · Panturrilha · Core Dinâmico</div><div class="ov-tags"><span class="ov-tag">Volume</span><span class="ov-tag">Cardiorrespiratório</span><span class="ov-tag">Longevidade</span></div></div>
+  </div>
+  <div class="block" style="margin-bottom:14px;">
+    <div class="block-header"><span class="block-icon">◆</span><span class="block-title">Princípios do Programa</span></div>
+    <div style="padding:4px 16px 4px;">
+      <div class="prin-list">
+        <div class="prin-item"><div class="prin-dot"></div><div class="prin-text"><strong>Especificidade para Altinha:</strong> Exercícios multiarticulares de cadeia cinética fechada desenvolvendo explosão de quadril, equilíbrio dinâmico e coordenação neuromuscular — base fisiológica para o controle de bola no ar (Behm et al., Sports Med, 2021).</div></div>
+        <div class="prin-item"><div class="prin-dot"></div><div class="prin-text"><strong>Correção da Postura Sway-back:</strong> Fortalecimento de glúteo médio/máximo, transverso abdominal e extensores torácicos. Evitar sobrecargas em flexão lombar excessiva. Baseado em JOSPT CPG 2024 e Kendall &amp; McCreary (2005).</div></div>
+        <div class="prin-item"><div class="prin-dot"></div><div class="prin-text"><strong>Periodização Brad Schoenfeld — 24 semanas:</strong> 4 mesociclos de 6 semanas com deload integrado — Adaptação Neuromuscular → Hipertrofia Moderada → Hipertrofia Avançada + Potência → Performance e Manutenção.</div></div>
+        <div class="prin-item"><div class="prin-dot"></div><div class="prin-text"><strong>Gestão da Panturrilha:</strong> Retorno em 3 fases (ACSM/JOSPT 2024): Semanas 1–6 peso corporal + excêntrico lento. Semanas 7–12 progressão de carga. Semanas 13+ amplitude plena e pliometria progressiva.</div></div>
+        <div class="prin-item"><div class="prin-dot"></div><div class="prin-text"><strong>Organização semanal sem conflito muscular:</strong> Seg (empurrar pesado) → Ter (puxar + posterior) → Qua/Qui descanso → Sex (potência) → Sáb (volume moderado). Mínimo 48h de recuperação por grupo (NSCA, 2024).</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card"><span class="ic-label">Cardiorrespiratório</span><div class="ic-val">5–10 min ergometria leve no início + 10–15 min Zona 2 (60–70% FCmáx) ao final de cada sessão. Meta: ampliar VO₂máx para sustentar rallies longos na altinha.</div></div>
+    <div class="info-card"><span class="ic-label">Hipertrofia Funcional</span><div class="ic-val">3 séries · 12–15 reps (sem. 1–5) → 3–4 séries · 8–12 reps (sem. 7–11) → 4 séries · 6–10 reps (sem. 13–17). RPE progressivo de 6 até 8–9.</div></div>
+    <div class="info-card"><span class="ic-label">Mobilidade Postural</span><div class="ic-val">4 exercícios/sessão: mobilidade torácica, ativação glútea, flexibilidade de isquiotibiais e estabilidade lombo-pélvica. Precedem sempre o treino principal.</div></div>
+    <div class="info-card"><span class="ic-label">Longevidade &amp; Saúde</span><div class="ic-val">4 sessões/semana dentro das recomendações ACSM 2022. Força funcional, equilíbrio e aptidão cardiorrespiratória para autonomia e qualidade de vida a longo prazo.</div></div>
+  </div>
+</div>
+<!-- DIA 01 SEGUNDA -->
+<div id="seg" class="panel">
+  <div class="day-hero"><div class="day-no-big">01</div><div class="day-info"><span class="d-eyebrow">Segunda-feira</span><h2>Full Body <em>A — Empurrar + Puxar</em></h2><div class="d-focus">Peito · Costas · Glúteo · Quadríceps · Ombro · Tríceps · Core Anti-rotação · Altinha</div></div></div>
+  <div class="time-chips"><span class="tc">🏃 Ergometria <b>5–10 min</b></span><span class="tc">🔸 Mobilidade <b>10 min</b></span><span class="tc">💪 Treino Principal <b>~48 min</b></span><span class="tc">🚴 Aeróbico <b>10–15 min</b></span><span class="tc">🕐 Total <b>~80 min</b></span></div>
+  <div class="phase-badge">🔵 <strong>Bloco 1A — Semanas 1–4</strong> &nbsp;·&nbsp; Adaptação Neuromuscular &nbsp;·&nbsp; 60–65% 1RM</div>
+  <div class="aero-block" style="margin-bottom:14px;">
+    <div class="aero-head"><span class="aero-icon">🏃</span><span class="aero-title">Aquecimento Geral — Ergometria</span><span class="aero-zone">Zona 1–2 · 50–65% FCmáx</span></div>
+    <div class="aero-desc">5 a 10 minutos em intensidade leve-moderada para elevar temperatura corporal, frequência cardíaca e preparar as articulações. <strong>Não fatigante — é preparatório.</strong></div>
+    <div class="aero-opts">
+      <div class="aero-opt"><span class="ao-icon">🚴</span><span class="ao-name">Bicicleta Ergométrica</span><span class="ao-desc">1ª opção — sem impacto. Cadência 70–90 rpm. Ideal para a panturrilha em recuperação.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🔄</span><span class="ao-name">Elíptico</span><span class="ao-desc">Movimento fluido, sem impacto articular. Ótima alternativa.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🏃</span><span class="ao-name">Esteira (caminhada)</span><span class="ao-desc">Somente caminhada. Sem corrida. Inclinação 0–2%.</span></div>
+    </div>
+  </div>
+  <div class="block">
+    <div class="block-header"><span class="block-icon">🔸</span><span class="block-title">Mobilidade Postural — Aquecimento</span><span class="block-sub">10 min · antes do treino principal</span></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M1</div></div><div class="mob-body"><span class="mob-name">Cat-Cow com Extensão Torácica (Gato-Vaca)</span><div class="mob-desc">Em quatro apoios: (1) flexione a coluna arqueando as costas para cima — gato; (2) estenda a coluna afundando o lombo e elevando o olhar — vaca, acentuando a mobilidade torácica. Foco na extensão torácica — principal déficit do sway-back (Sahrmann, 2017; JOSPT CPG 2024).</div><div class="mob-meta"><span class="mob-pill">10 reps lentas</span><span class="mob-pill">2 séries</span><span class="mob-pill">Prioridade sway-back</span></div></div></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M2</div></div><div class="mob-body"><span class="mob-name">Clamshell com Faixa Elástica (Ativação Glúteo Médio)</span><div class="mob-desc">Deitado de lado, quadril a 45° de flexão, joelhos dobrados, faixa leve acima dos joelhos. Abra o joelho superior em rotação externa de quadril mantendo o pé junto. Segure 2 s no topo. Corrige fraqueza glútea do sway-back e protege o joelho nos movimentos da altinha.</div><div class="mob-meta"><span class="mob-pill">15 reps/lado</span><span class="mob-pill">2 séries</span><span class="mob-pill">Sem rotação de pelve</span></div></div></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M3</div></div><div class="mob-body"><span class="mob-name">Alongamento de Isquiotibiais na Parede (Doorway Hamstring)</span><div class="mob-desc">Deitado próximo a uma parede, eleve uma perna apoiando o calcanhar na parede com joelho estendido. Mantenha a lombar neutra — sem retroversão pélvica excessiva. Isquiotibiais encurtados contribuem para o sway-back. A panturrilha não fica sob tensão neste exercício.</div><div class="mob-meta"><span class="mob-pill">30 s/lado</span><span class="mob-pill">2 séries</span><span class="mob-pill">Lombar neutra</span></div></div></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M4</div></div><div class="mob-body"><span class="mob-name">Rotação Torácica em Fenda (Thoracic Rotation Lunge)</span><div class="mob-desc">Em fenda com joelho traseiro no chão, coloque a mão do mesmo lado atrás da cabeça e rotacione o tórax levando o cotovelo ao teto. O quadril permanece estável. Dissocia rotação torácica de lombar — essencial para o sway-back e defesa lateral na altinha. Atenção: manter a panturrilha traseira relaxada.</div><div class="mob-meta"><span class="mob-pill">10 reps/lado</span><span class="mob-pill">2 séries</span><span class="mob-pill">Panturrilha traseira relaxada</span></div></div></div>
+  </div>
+  <div class="blk-divider"><div class="blk-div-line"></div><div class="blk-div-txt">em sequência</div><div class="blk-div-line"></div></div>
+  <div class="block">
+    <div class="block-header"><span class="block-icon">💪</span><span class="block-title">Treino Principal</span><span class="block-sub">~48 min · Cadência 2-0-2-0 · Peito · Costas · Glúteo · Tríceps · Core</span></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">1A</div></div><div class="ex-body"><span class="ex-name">Supino Reto com Halteres (ou Barra)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span><span class="etag etag-sport">Empurrar</span></div><div class="ex-desc">Deitado no banco, halteres na linha do peito, cotovelos a ~75°. Empurre até extensão sem travar; fase excêntrica em 3 s. Pés firmes no chão, coluna neutra — evitar hiperlordose lombar do sway-back. Peitoral maior + deltóide anterior. <em>Bloco 1A: carga leve-moderada — foco total na técnica e na consciência da coluna neutra.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-go">0 s → vai direto ao 1B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">1B</div></div><div class="ex-body"><span class="ex-name">Extensão de Tríceps na Polia (Corda ou Barra)</span><div class="ex-tags"><span class="etag etag-iso">Isolado</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Em pé, cotovelos fixos ao tronco. Estenda o antebraço completamente e retorne com controle. Complementa o supino ativando a cabeça longa do tríceps sem fadiga axial adicional. <em>Bloco 1A: carga bem controlada — sentir o músculo sem aproximar da falha.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">15</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">2A</div></div><div class="ex-body"><span class="ex-name">Remada Curvada com Halteres (Bent-Over Row)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span><span class="etag etag-sport">Puxar</span></div><div class="ex-desc">Tronco a ~45°, coluna neutra — não flexionar excessivamente a lombar (sway-back). Puxe os halteres em direção ao quadril, cotovelos próximos ao corpo. Excêntrico em 3 s. Ativa rombóides, grande dorsal e trapézio médio — essenciais para correção postural e alcance na altinha. <em>Bloco 1A: priorizar a conscientização da posição da coluna a cada rep.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-go">0 s → vai direto ao 2B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">2B</div></div><div class="ex-body"><span class="ex-name">Elevação Lateral com Halteres (Deltóide Médio)</span><div class="ex-tags"><span class="etag etag-iso">Isolado</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Em pé ou sentado, eleve os halteres lateralmente até a altura dos ombros com leve rotação interna do polegar. Desça de forma controlada. Deltóide médio — estabilidade glenoumeral nos movimentos de toque e soco da altinha. <em>Bloco 1A: halteres leves, foco no controle excêntrico de 3 s na descida.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">15</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">3A</div></div><div class="ex-body"><span class="ex-name">Agachamento Goblet com Kettlebell</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span><span class="etag etag-sport">Quadríceps · Glúteo</span></div><div class="ex-desc">Pés na largura dos ombros ou levemente mais abertos, kettlebell à altura do peito. Desça com quadril para trás mantendo tronco ereto e joelhos alinhados. A bola à frente força a coluna ereta — corrige a tendência de anteriorização do tronco do sway-back. Excelente para o padrão de agachamento da altinha. <em>Bloco 1A: carga leve — dominar a profundidade e o alinhamento antes de progredir.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-go">0 s → vai direto ao 3B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">3B</div></div><div class="ex-body"><span class="ex-name">Elevação de Panturrilha Sentado</span><div class="ex-tags"><span class="etag etag-iso">Isolado</span><span class="etag etag-c">Bi-set</span><span class="etag etag-warn">Progressão conservadora</span></div><div class="ex-desc">Sentado com joelhos a 90°, eleve o calcanhar com amplitude reduzida (sem chegar à dorsiflexão máxima nas semanas 1–6). Segure 2 s no topo. ⚠ Estiramento recente: amplitude e carga conservadoras. Aumento gradual a partir da semana 7.</div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">15–20</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">4A</div></div><div class="ex-body"><span class="ex-name">Hip Thrust com Barra (ou Halteres)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span><span class="etag etag-sport">Glúteo · Potência</span></div><div class="ex-desc">Parte superior das costas apoiada em banco, pés na largura dos quadris. Empurre o quadril contraindo glúteo máximo na extensão total — tronco paralelo ao chão. Maior ativação de glúteo máximo (Contreras et al., 2015) — corrige sway-back e desenvolve potência de salto para a altinha. <em>Bloco 1A: aprenda a sentir o glúteo contraindo no topo antes de adicionar carga.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-1-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-go">0 s → vai direto ao 4B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">4B</div></div><div class="ex-body"><span class="ex-name">Prancha Lateral Estática</span><div class="ex-tags"><span class="etag etag-core">Core</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Apoiado no antebraço e borda do pé (ou joelho para regressão), mantenha o corpo em linha reta da cabeça ao calcanhar. Quadril sem afundar nem elevar. Anti-inclinação lateral — padrão essencial para o sway-back e deslocamentos laterais na altinha. <em>Bloco 1A: use a regressão no joelho se necessário — dominar a posição antes de progredir o tempo.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">ISO</span></span><span class="es-pill"><span class="es-label">Tempo</span><span class="es-val">20 s/lado</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">5A</div></div><div class="ex-body"><span class="ex-name">Desenvolvimento Militar com Halteres (Press Ombro)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Sentado ou em pé, halteres na altura dos ombros, cotovelos a 90°. Empurre até extensão quase total sem hiperlordose lombar. Desça com controle. Deltóide anterior e médio + trapézio superior. Posição sentada favorece a correção do sway-back. <em>Bloco 1A: preferencialmente sentado — elimina compensação lombar. Carga leve.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-go">0 s → vai direto ao 5B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">5B</div></div><div class="ex-body"><span class="ex-name">Dead Bug (regressão de Ab Wheel — Bloco 1A)</span><div class="ex-tags"><span class="etag etag-core">Core</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Deitado, braços verticais, joelhos a 90°. Estenda simultaneamente braço oposto e perna até próximo do chão — mantendo lombar colada no chão. Retorne e alterne. Ativa o transverso abdominal — músculo-chave na correção do sway-back (Richardson et al., 1999). <em>Bloco 1A: priorizar Dead Bug antes do Ab Wheel. Foco em manter a pressão abdominal e a lombar no chão durante todo o movimento.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">6/lado</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">6</div></div><div class="ex-body"><span class="ex-name">Tríceps Francês com Halter (Skull Crusher)</span><div class="ex-tags"><span class="etag etag-iso">Isolado</span></div><div class="ex-desc">Deitado no banco, segure um halter com ambas as mãos acima da testa. Flexione os cotovelos abaixando em direção à testa; estenda de volta. Isola a cabeça longa do tríceps — volume complementar ao bi-set 1A/1B. <em>Bloco 1A: carga leve, foco na amplitude completa e no controle.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">15</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+  </div>
+  <div class="blk-divider"><div class="blk-div-line"></div><div class="blk-div-txt">em sequência</div><div class="blk-div-line"></div></div>
+  <div class="aero-block">
+    <div class="aero-head"><span class="aero-icon">🚴</span><span class="aero-title">Aeróbico Final — Zona 2</span><span class="aero-zone">Zona 2 · 60–70% FCmáx</span></div>
+    <div class="aero-desc">Ritmo conversacional. Desenvolve base aeróbia e potência cardiorrespiratória para rallies longos da altinha. Duração: <strong>10–15 minutos.</strong></div>
+    <div class="aero-opts">
+      <div class="aero-opt"><span class="ao-icon">🚴</span><span class="ao-name">Bicicleta Ergométrica</span><span class="ao-desc">1ª opção — sem impacto. Preserva a panturrilha.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🔄</span><span class="ao-name">Elíptico</span><span class="ao-desc">Movimento fluido e bilateral.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🏃</span><span class="ao-name">Esteira</span><span class="ao-desc">Somente caminhada. Inclinação 0–3%.</span></div>
+    </div>
+  </div>
+</div>
+<!-- DIA 02 TERCA -->
+<div id="ter" class="panel">
+  <div class="day-hero"><div class="day-no-big">02</div><div class="day-info"><span class="d-eyebrow">Terça-feira</span><h2>Full Body <em>B — Puxar + Equilíbrio</em></h2><div class="d-focus">Costas · Posterior de Coxa · Glúteo · Bíceps · Ombro Posterior · Propriocepção · Core</div></div></div>
+  <div class="time-chips"><span class="tc">🏃 Ergometria <b>5–10 min</b></span><span class="tc">🔸 Mobilidade <b>10 min</b></span><span class="tc">💪 Treino Principal <b>~60 min</b></span><span class="tc">🚴 Aeróbico <b>10–15 min</b></span><span class="tc">🕐 Total <b>~90 min</b></span></div>
+  <div class="phase-badge">🔵 <strong>Bloco 1A — Semanas 1–4</strong> &nbsp;·&nbsp; Adaptação Neuromuscular &nbsp;·&nbsp; 60–65% 1RM</div>
+  <div class="aero-block" style="margin-bottom:14px;">
+    <div class="aero-head"><span class="aero-icon">🏃</span><span class="aero-title">Aquecimento Geral — Ergometria</span><span class="aero-zone">Zona 1–2 · 50–65% FCmáx</span></div>
+    <div class="aero-desc">5 a 10 minutos leves. <strong>Preferir bicicleta ou elíptico</strong> — panturrilha em recuperação. Não usar esteira com inclinação.</div>
+    <div class="aero-opts">
+      <div class="aero-opt"><span class="ao-icon">🚴</span><span class="ao-name">Bicicleta Ergométrica</span><span class="ao-desc">Opção preferencial. Resistência mínima.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🔄</span><span class="ao-name">Elíptico</span><span class="ao-desc">Movimento suave sem impacto.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🏃</span><span class="ao-name">Esteira</span><span class="ao-desc">Apenas caminhada plana. Monitorar panturrilha.</span></div>
+    </div>
+  </div>
+  <div class="block">
+    <div class="block-header"><span class="block-icon">🔸</span><span class="block-title">Mobilidade Postural — Aquecimento</span><span class="block-sub">10 min · foco em posterior + estabilidade</span></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M1</div></div><div class="mob-body"><span class="mob-name">Extensão Torácica sobre Rolo de Espuma (Foam Roller)</span><div class="mob-desc">Posicione o rolo na região torácica média. Com braços cruzados no peito, estenda a coluna sobre o rolo em 3–4 posições diferentes avançando pela coluna torácica. Não colocar o rolo na lombar. Mobilização passiva da extensão torácica — principal déficit do sway-back.</div><div class="mob-meta"><span class="mob-pill">5 s em cada ponto</span><span class="mob-pill">2 séries</span><span class="mob-pill">Nunca na lombar</span></div></div></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M2</div></div><div class="mob-body"><span class="mob-name">Ponte de Glúteo Unilateral (Single-Leg Glute Bridge)</span><div class="mob-desc">Deitado, um joelho estendido e o outro dobrado. Apoiando no pé, eleve o quadril em extensão total contraindo glúteo máximo. Segure 2 s. Ativação assimétrica de glúteo + controle pélvico — fundamental para correção do sway-back e prevenção de lesões na altinha.</div><div class="mob-meta"><span class="mob-pill">12 reps/lado</span><span class="mob-pill">2 séries</span><span class="mob-pill">Pelve nivelada</span></div></div></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M3</div></div><div class="mob-body"><span class="mob-name">Mobilidade de Tornozelo — Circles em Sedestação</span><div class="mob-desc">Sentado, realize círculos lentos com o tornozelo em ambos os sentidos. ⚠ Panturrilha em recuperação: se houver desconforto, apenas dorsiflexão passiva leve. Visa recuperar mobilidade articular do tornozelo pós-estiramento.</div><div class="mob-meta"><span class="mob-pill">10 círculos/lado</span><span class="mob-pill">2 séries</span><span class="mob-pill">Sem dor</span></div></div></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M4</div></div><div class="mob-body"><span class="mob-name">Rotação de Quadril 90/90 (Hip Stretch)</span><div class="mob-desc">Sentado no chão, ambas as pernas formando ângulos de 90°. Incline o tronco sobre a perna da frente mantendo coluna ereta. Melhora mobilidade de rotação interna/externa de quadril — essencial para pivôs e mudanças de direção na altinha, e corrige desequilíbrios do sway-back.</div><div class="mob-meta"><span class="mob-pill">30 s/lado</span><span class="mob-pill">2 séries</span><span class="mob-pill">Coluna ereta</span></div></div></div>
+  </div>
+  <div class="blk-divider"><div class="blk-div-line"></div><div class="blk-div-txt">em sequência</div><div class="blk-div-line"></div></div>
+  <div class="block">
+    <div class="block-header"><span class="block-icon">💪</span><span class="block-title">Treino Principal</span><span class="block-sub">~60 min · Cadência 2-0-2-0/3-0 · Costas · Posterior · Bíceps · Equilíbrio</span></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">1A</div></div><div class="ex-body"><span class="ex-name">Puxada na Frente — Pegada Aberta (Lat Pulldown)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span><span class="etag etag-sport">Puxar vertical</span></div><div class="ex-desc">Sentado, puxe a barra em direção ao queixo com cotovelo indo para baixo e para trás. Peito alto, coluna neutra. Retorne em 3 s. Grande dorsal + redondo maior + bíceps — padrão de puxada vertical que simula a recepção de bola alta na altinha. <em>Bloco 1A: carga que permita completar 15 reps com técnica impecável — sem arqueamento lombar.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-go">0 s → vai direto ao 1B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">1B</div></div><div class="ex-body"><span class="ex-name">Rosca Direta com Halteres (Alternada)</span><div class="ex-tags"><span class="etag etag-iso">Isolado</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Em pé, supinação completa ao subir, cotovelos fixos ao tronco. Alterne os braços. Bíceps braquial — complemento ao padrão de puxar sem duplicar esforço articular. <em>Bloco 1A: lento e controlado — 2 s subindo, 3 s descendo.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12/lado</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">2A</div></div><div class="ex-body"><span class="ex-name">Stiff Romeno com Halteres (Romanian Deadlift)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span><span class="etag etag-sport">Posterior · Glúteo</span></div><div class="ex-desc">Halteres à frente das coxas, empurre o quadril para trás inclinando o tronco com coluna neutra e joelhos levemente flexionados. Desça até tensão nos isquiotibiais. Retorne pelo glúteo. Isquiotibiais + glúteo máximo — potência de salto vertical. Não chegar ao alongamento máximo da panturrilha. <em>Bloco 1A: carga leve — aprender a dobradiça de quadril com coluna impecável antes de qualquer progressão.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-go">0 s → vai direto ao 2B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">2B</div></div><div class="ex-body"><span class="ex-name">Face Pull na Polia com Corda</span><div class="ex-tags"><span class="etag etag-iso">Isolado</span><span class="etag etag-c">Bi-set</span><span class="etag etag-warn">Correção postural obrigatória</span></div><div class="ex-desc">Polia na altura do rosto, puxe a corda em direção ao rosto separando as pontas (rotação externa de ombro). Deltóide posterior + infraespinhoso — corrige anteriorização dos ombros do sway-back e protege o manguito rotador nos movimentos da altinha. <em>Bloco 1A: presente em TODOS os dias do ciclo. Carga baixa — priorizar a rotação externa de ombro completa.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">15</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">3A</div></div><div class="ex-body"><span class="ex-name">Agachamento Búlgaro com Halteres (Unilateral)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span><span class="etag etag-sport">Propriocepção · Altinha</span></div><div class="ex-desc">Pé traseiro apoiado em banco, pé da frente avançado. Desça controlando o joelho alinhado ao pé. ⚠ Pé traseiro: sem dorsiflexão ativa — carga mínima na panturrilha. Iniciar sem peso ou com carga leve. Propriocepção de joelho e quadril — base para saltos unilaterais da altinha. <em>Bloco 1A: iniciar sem carga ou halteres muito leves. O objetivo é estabilidade e controle, não carga.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">10/lado</span></span><span class="int-go">0 s → vai direto ao 3B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">3B</div></div><div class="ex-body"><span class="ex-name">Rosca Martelo com Halteres (Hammer Curl)</span><div class="ex-tags"><span class="etag etag-iso">Isolado</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Em pé, pegada neutra (polegar para cima). Flexione os cotovelos alternadamente. Braquiorradial + bíceps — varia o ângulo em relação à rosca direta, maximizando o estímulo de hipertrofia dos flexores do cotovelo. <em>Bloco 1A: cadência controlada — sem balanço do tronco.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12/lado</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">4A</div></div><div class="ex-body"><span class="ex-name">Leg Press 45° (Foco Quadríceps + Glúteo)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Pés na parte superior da plataforma (ativa mais glúteo). Desça até 90° de joelho. ⚠ Calcanhar sempre apoiado — sem levantar. Volume alto de quadríceps e glúteo em cadeia cinética fechada — mais seguro para o joelho que o agachamento livre com cargas pesadas. <em>Bloco 1A: carga moderada — jamais trancar o joelho no topo.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">15</span></span><span class="int-go">0 s → vai direto ao 4B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">4B</div></div><div class="ex-body"><span class="ex-name">Prancha com Elevação Alternada de Braço</span><div class="ex-tags"><span class="etag etag-core">Core</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Na posição de prancha (joelho no chão para regressão), eleve um braço à frente mantendo o quadril perfeitamente estável. Alterne os lados. Anti-rotação de tronco + estabilidade escapular — imita a exigência de equilíbrio durante o toque de bola na altinha. <em>Bloco 1A: use a versão com joelhos no chão se o quadril girar — dominar o controle antes de progredir.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">ISO</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">6/lado</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">5A</div></div><div class="ex-body"><span class="ex-name">Remada Serrote Unilateral (Dumbbell Row)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Apoiado em banco com mão e joelho do mesmo lado. Puxe o halter em direção ao quadril com cotovelo próximo ao tronco. Grande dorsal em amplitude total — a posição unilateral exige estabilidade lombo-pélvica, treinando a assimetria presente na altinha. <em>Bloco 1A: amplitude completa — cotovelo sobe além das costas no topo.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12/lado</span></span><span class="int-go">0 s → vai direto ao 5B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">5B</div></div><div class="ex-body"><span class="ex-name">Abdominal Crunch Reverso (Reverse Crunch)</span><div class="ex-tags"><span class="etag etag-core">Core</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Deitado, braços ao lado do corpo, joelhos dobrados. Eleve o quadril trazendo os joelhos ao peito pela contração abdominal. Retorne controlado. Reto abdominal inferior + oblíquos. Não provoca hiperextensão — adequado para o sway-back. <em>Bloco 1A: foco em sentir o reto abdominal inferior — não usar impulso dos quadris.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">6</div></div><div class="ex-body"><span class="ex-name">Panturrilha em Pé na Máquina (Calf Raise Standing)</span><div class="ex-tags"><span class="etag etag-iso">Isolado</span><span class="etag etag-warn">Progressão conservadora</span></div><div class="ex-desc">⚠ Semanas 1–6: amplitude parcial, carga leve (~40–50% do máximo), excêntrico em 4 s. Semanas 7–12: ampliar range progressivamente. Semanas 13+: amplitude total e carga progressiva. Reconstrução gradual do gastrocnêmio — protocolo mais seguro de retorno (ACSM 2023).</div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-4-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">15–20</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+  </div>
+  <div class="blk-divider"><div class="blk-div-line"></div><div class="blk-div-txt">em sequência</div><div class="blk-div-line"></div></div>
+  <div class="aero-block">
+    <div class="aero-head"><span class="aero-icon">🚴</span><span class="aero-title">Aeróbico Final — Zona 2</span><span class="aero-zone">Zona 2 · 60–70% FCmáx</span></div>
+    <div class="aero-desc">Recuperação ativa e oxidação de lactato após treino de volume alto. Duração: <strong>10–15 minutos.</strong></div>
+    <div class="aero-opts">
+      <div class="aero-opt"><span class="ao-icon">🚴</span><span class="ao-name">Bicicleta Ergométrica</span><span class="ao-desc">Preferencial. Ideal pós leg press e stiff.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🔄</span><span class="ao-name">Elíptico</span><span class="ao-desc">Padrão de corrida sem impacto.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🏃</span><span class="ao-name">Esteira</span><span class="ao-desc">Caminhada. Sem inclinação alta até panturrilha recuperar.</span></div>
+    </div>
+  </div>
+</div>
+<!-- DIA 03 SEXTA -->
+<div id="sex" class="panel">
+  <div class="day-hero"><div class="day-no-big">03</div><div class="day-info"><span class="d-eyebrow">Sexta-feira</span><h2>Full Body <em>C — Potência + Sport-Specific</em></h2><div class="d-focus">Corpo Todo · Quadril Explosivo · Coordenação · Core · Panturrilha progressiva · Altinha</div></div></div>
+  <div class="time-chips"><span class="tc">🏃 Ergometria <b>5–10 min</b></span><span class="tc">🔸 Mobilidade <b>10 min</b></span><span class="tc">💪 Treino Principal <b>~47 min</b></span><span class="tc">🚴 Aeróbico <b>12–15 min</b></span><span class="tc">🕐 Total <b>~80 min</b></span></div>
+  <div class="phase-badge">🔵 <strong>Bloco 1A — Semanas 1–4</strong> &nbsp;·&nbsp; Adaptação Neuromuscular &nbsp;·&nbsp; 60–65% 1RM</div>
+  <div class="aero-block" style="margin-bottom:14px;">
+    <div class="aero-head"><span class="aero-icon">🏃</span><span class="aero-title">Aquecimento Geral — Ergometria</span><span class="aero-zone">Zona 1–2 · 55–70% FCmáx</span></div>
+    <div class="aero-desc">5–10 min progressivos. Dia de potência — nos 2 últimos minutos elevar levemente a intensidade (até 70% FCmáx). <strong>Bicicleta preferencial.</strong></div>
+    <div class="aero-opts">
+      <div class="aero-opt"><span class="ao-icon">🚴</span><span class="ao-name">Bicicleta Ergométrica</span><span class="ao-desc">Aumentar cadência nos 2 últimos min.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🔄</span><span class="ao-name">Elíptico</span><span class="ao-desc">Aumentar passada nos últimos 2 min.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🏃</span><span class="ao-name">Esteira</span><span class="ao-desc">Caminhada apenas — sem corrida ainda.</span></div>
+    </div>
+  </div>
+  <div class="block">
+    <div class="block-header"><span class="block-icon">🔸</span><span class="block-title">Mobilidade Postural — Aquecimento</span><span class="block-sub">10 min · quadril + torácica + altinha</span></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M1</div></div><div class="mob-body"><span class="mob-name">World's Greatest Stretch (Alongamento do Atleta)</span><div class="mob-desc">Da posição de fenda, coloque a mão interna no chão e rotacione o tórax abrindo o braço externo ao teto. Alterne em movimento dinâmico fluido. Mobilidade multiplanar: quadril flexor, torácica, extensores de quadril — prepara para os movimentos complexos da altinha e corrige sway-back em um único exercício.</div><div class="mob-meta"><span class="mob-pill">5 reps/lado</span><span class="mob-pill">2 séries</span><span class="mob-pill">Dinâmico e fluido</span></div></div></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M2</div></div><div class="mob-body"><span class="mob-name">Agachamento Profundo com Braços Elevados (Overhead Squat — peso corporal)</span><div class="mob-desc">Pés na largura dos ombros, braços elevados acima da cabeça. Agache o mais profundo possível mantendo calcanhares no chão e coluna ereta. Avaliação e mobilização simultânea de tornozelo, quadril e torácica — identifica limitações e ativa padrões motores do dia.</div><div class="mob-meta"><span class="mob-pill">8 reps lentas</span><span class="mob-pill">2 séries</span><span class="mob-pill">Sem carga</span></div></div></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M3</div></div><div class="mob-body"><span class="mob-name">Dorsiflexão Ativa com Joelho à Parede (Knee-to-Wall)</span><div class="mob-desc">De pé próximo à parede, leve o joelho até tocá-la sem o calcanhar sair do chão. Avance progressivamente o pé. Mobilidade de dorsiflexão — essencial para agachamento e apoio na altinha. ⚠ Amplitude reduzida nos primeiros 30 dias — respeitar o limite da panturrilha.</div><div class="mob-meta"><span class="mob-pill">10 reps/lado</span><span class="mob-pill">2 séries</span><span class="mob-pill">Sem dor</span></div></div></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M4</div></div><div class="mob-body"><span class="mob-name">Balanço de Perna Frontal e Lateral (Leg Swings)</span><div class="mob-desc">Apoiado em parede, balance a perna livre para frente e para trás em amplitude crescente (10 reps frontais). Depois lateral: adução/abdução (10 reps). Aquecimento dinâmico de quadril — simula padrões de chute, salto e pivô da altinha. Zero tensão na panturrilha.</div><div class="mob-meta"><span class="mob-pill">10 reps × 2 direções/lado</span><span class="mob-pill">1 série</span><span class="mob-pill">Sport-specific</span></div></div></div>
+  </div>
+  <div class="blk-divider"><div class="blk-div-line"></div><div class="blk-div-txt">em sequência</div><div class="blk-div-line"></div></div>
+  <div class="block">
+    <div class="block-header"><span class="block-icon">💪</span><span class="block-title">Treino Principal — Potência e Integração</span><span class="block-sub">~47 min · Cadência 2-0-2-0/3-0 · Corpo todo · Sport-specific · Altinha</span></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">1A</div></div><div class="ex-body"><span class="ex-name">Agachamento Livre com Barra (Back Squat) ou Hack Squat</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span><span class="etag etag-sport">Técnica · Base</span></div><div class="ex-desc">Barra sobre os trapézios, pés na largura dos ombros. Desça até 90° com joelhos alinhados ao 2º dedo do pé, coluna neutra, peito alto. <em>Bloco 1A: SEM intenção explosiva ainda — o objetivo é dominar a técnica e o alinhamento antes de qualquer progressão de carga ou velocidade. Carga leve-moderada. A fase de potência começa a partir do Bloco 2.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-go">0 s → vai direto ao 1B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">1B</div></div><div class="ex-body"><span class="ex-name">Agachamento com Descida Lenta (Tempo Squat — substitui Pliometria no Bloco 1A)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span><span class="etag etag-warn">Pliometria introduzida no Bloco 2 (sem. 7+)</span></div><div class="ex-desc">Agachamento com descida em 4–5 s (excêntrico lento), pausa de 1 s embaixo e subida controlada. Sem impacto. <em>Bloco 1A: panturrilha em recuperação + adaptação neuromuscular em curso — pliometria é contraindicada nesta fase. O Tempo Squat treina o controle excêntrico e a consciência do alinhamento — base que torna o salto mais seguro e eficiente nas fases seguintes.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">1-1-5-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">8</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">2A</div></div><div class="ex-body"><span class="ex-name">Supino Inclinado com Halteres (30–45°)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Halteres na linha do peito superior, cotovelos a 75°. Empurre e desça em 3 s. Peitoral superior + deltóide anterior. Variação multiangular em relação ao supino da segunda — maximiza hipertrofia conforme Schoenfeld (2021). <em>Bloco 1A: carga leve, sem retração excessiva da lombar no banco.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-go">0 s → vai direto ao 2B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">2B</div></div><div class="ex-body"><span class="ex-name">Puxada com Pegada Supinada (Underhand Lat Pulldown)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Pegada supinada (palmas para você), levemente mais fechada. Puxe em direção ao queixo com cotovelos ao lado do tronco. Recruta mais bíceps e feixe inferior do grande dorsal — padrão antagonista ao supino inclinado. <em>Bloco 1A: retorne lentamente em 3 s — sinta o alongamento do grande dorsal no topo.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">3A</div></div><div class="ex-body"><span class="ex-name">Kettlebell Swing — Técnica (Hip Hinge com Halter)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span><span class="etag etag-sport">Dobradiça de Quadril</span></div><div class="ex-desc">Com kettlebell entre as pernas, realize a dobradiça de quadril — o implemento sobe pelo impulso do quadril, não pelos braços. <em>Bloco 1A: velocidade moderada — o foco é aprender o padrão da dobradiça de quadril e a ativação glútea correta. A intenção explosiva começa no Bloco 2. Carga leve. Implemento sobe apenas até a linha do quadril nesta fase.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">1-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12</span></span><span class="int-go">0 s → vai direto ao 3B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">3B</div></div><div class="ex-body"><span class="ex-name">Heel Drop Excêntrico Unilateral no Step</span><div class="ex-tags"><span class="etag etag-iso">Isolado</span><span class="etag etag-c">Bi-set</span><span class="etag etag-warn">Gold-standard de reabilitação</span></div><div class="ex-desc">Suba no step com dois pés e desça apenas com um em 4–5 s (fase excêntrica). Protocolo de Alfredson (1998) — gold-standard validado pela JOSPT (CPG 2024) para recuperação de gastrocnêmio. Apenas a fase excêntrica — subir com dois pés alivia a carga concêntrica. Iniciar somente quando sem dor em repouso.</div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">1-0-5-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">10–12</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">4A</div></div><div class="ex-body"><span class="ex-name">Avanço com Rotação de Tronco (Lunge + Twist)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span><span class="etag etag-sport">Sport-specific · Altinha</span></div><div class="ex-desc">Realize um avanço à frente e, ao descer, rode o tronco para o lado da perna da frente segurando medicine ball ou halter. Retorne e alterne. Imita o padrão de passo-e-toque da altinha. Quadríceps, glúteo, oblíquos e mobilidade torácica integrados. <em>Bloco 1A: sem carga adicional ou apenas medicine ball leve (2–3 kg). Controle total do alinhamento do joelho durante o avanço.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">8/lado</span></span><span class="int-go">0 s → vai direto ao 4B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">4B</div></div><div class="ex-body"><span class="ex-name">Russian Twist com Medicine Ball</span><div class="ex-tags"><span class="etag etag-core">Core</span><span class="etag etag-c">Bi-set</span><span class="etag etag-sport">Altinha</span></div><div class="ex-desc">Sentado com quadril a ~45°, pés no chão (regressão obrigatória no Bloco 1A). Rode o tronco de lado a lado tocando o medicine ball no chão. Oblíquos externos e internos — rotação de tronco é o padrão central da altinha. <em>Bloco 1A: pés no chão + medicine ball leve (2–3 kg). Controle e amplitude torácica antes de progredir o peso ou elevar os pés.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">8/lado</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">5A</div></div><div class="ex-body"><span class="ex-name">Flexão de Braço Padrão (Push-Up) — Bloco 1A: versão básica</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Flexão padrão (sem declinado ou Archer no Bloco 1A). Corpo em linha reta — quadril sem afundar. Peitoral + tríceps + estabilizadores de escápula. <em>Bloco 1A: parar 3–4 reps antes da falha. Caso não consiga manter a linha reta, usar a versão com joelhos. A versão avançada (declinada/Archer) começa no Bloco 2.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">8–10</span></span><span class="int-go">0 s → vai direto ao 5B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">5B</div></div><div class="ex-body"><span class="ex-name">Remada Invertida (Inverted Row / TRX ou Barra Baixa)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Pés no chão, corpo inclinado abaixo da barra. Puxe o peito até a barra mantendo o corpo rígido. Rombóide + trapézio médio + grande dorsal. O corpo rígido treina o core isometricamente — correção postural do sway-back (McGill, 2015). <em>Bloco 1A: ajuste a inclinação para parar 3–4 reps antes da falha. Mais inclinado = mais fácil.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">8–10</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">6</div></div><div class="ex-body"><span class="ex-name">Agachamento Isométrico na Parede (Wall Sit)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-sport">Resistência muscular</span></div><div class="ex-desc">De costas para a parede com joelhos a 90°, segure a posição. Isometria de quadríceps + glúteo — treina resistência de manutenção de posição baixa (fundamental na altinha no aguardo da bola). Também serve como aquecimento específico de MMII sem carga axial.</div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">ISO</span></span><span class="es-pill"><span class="es-label">Tempo</span><span class="es-val">30–45 s</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+  </div>
+  <div class="blk-divider"><div class="blk-div-line"></div><div class="blk-div-txt">em sequência</div><div class="blk-div-line"></div></div>
+  <div class="aero-block">
+    <div class="aero-head"><span class="aero-icon">🚴</span><span class="aero-title">Aeróbico Final — Zona 2 a 3</span><span class="aero-zone">Zona 2–3 · 65–75% FCmáx</span></div>
+    <div class="aero-desc">Após o dia de potência, intensidade levemente maior para ampliar aptidão cardiorrespiratória e simular a demanda da altinha. Duração: <strong>12–15 minutos.</strong></div>
+    <div class="aero-opts">
+      <div class="aero-opt"><span class="ao-icon">🚴</span><span class="ao-name">Bicicleta Ergométrica</span><span class="ao-desc">Intervalos: 2 min moderado + 1 min mais intenso. Repita.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🔄</span><span class="ao-name">Elíptico</span><span class="ao-desc">Aumentar resistência 2–3 pontos em relação aos outros dias.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🏃</span><span class="ao-name">Esteira</span><span class="ao-desc">Caminhada rápida — inclinação até 5% se sem dor na panturrilha.</span></div>
+    </div>
+  </div>
+</div>
+<!-- DIA 04 SABADO -->
+<div id="sab" class="panel">
+  <div class="day-hero"><div class="day-no-big">04</div><div class="day-info"><span class="d-eyebrow">Sábado</span><h2>Full Body <em>D — Volume &amp; Longevidade</em></h2><div class="d-focus">Corpo Todo · Puxar + Empurrar · Bíceps · Panturrilha · Core Dinâmico · Cardiorrespiratório</div></div></div>
+  <div class="time-chips"><span class="tc">🏃 Ergometria <b>5–10 min</b></span><span class="tc">🔸 Mobilidade <b>10 min</b></span><span class="tc">💪 Treino Principal <b>~57 min</b></span><span class="tc">🚴 Aeróbico <b>12–15 min</b></span><span class="tc">🕐 Total <b>~90 min</b></span></div>
+  <div class="phase-badge">🔵 <strong>Bloco 1A — Semanas 1–4</strong> &nbsp;·&nbsp; Adaptação Neuromuscular &nbsp;·&nbsp; 60–65% 1RM</div>
+  <div class="aero-block" style="margin-bottom:14px;">
+    <div class="aero-head"><span class="aero-icon">🏃</span><span class="aero-title">Aquecimento Geral — Ergometria</span><span class="aero-zone">Zona 1–2 · 50–65% FCmáx</span></div>
+    <div class="aero-desc">5–10 minutos leves. Sábado vem após a sexta — aquecimento gradual antes de qualquer carga. <strong>Bicicleta preferencial.</strong></div>
+    <div class="aero-opts">
+      <div class="aero-opt"><span class="ao-icon">🚴</span><span class="ao-name">Bicicleta Ergométrica</span><span class="ao-desc">Preferencial. Zero pressão sobre panturrilha.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🔄</span><span class="ao-name">Elíptico</span><span class="ao-desc">Bom pré-treino completo.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🏃</span><span class="ao-name">Esteira</span><span class="ao-desc">Caminhada plana, sem inclinação. Monitorar FC.</span></div>
+    </div>
+  </div>
+  <div class="block">
+    <div class="block-header"><span class="block-icon">🔸</span><span class="block-title">Mobilidade Postural — Aquecimento</span><span class="block-sub">10 min · ombros + quadril + lombar</span></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M1</div></div><div class="mob-body"><span class="mob-name">Abertura de Peito com Faixa (Band Pull-Apart)</span><div class="mob-desc">Com faixa elástica leve nas mãos à frente do corpo, abra os braços lateralmente até a faixa tocar o peito, apertando as escápulas. Retorne controlado. Ativação de deltóide posterior, rombóides e trapézio médio — corrige anteriorização de ombros do sway-back e prepara para o treino do sábado.</div><div class="mob-meta"><span class="mob-pill">20 reps</span><span class="mob-pill">2 séries</span><span class="mob-pill">Correção sway-back</span></div></div></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M2</div></div><div class="mob-body"><span class="mob-name">Hip Flexor Stretch em Fenda Baixa + Rotação</span><div class="mob-desc">Em fenda baixa com joelho traseiro no chão, incline o quadril para frente alongando o iliopsoas. Adicione rotação do tronco para o lado da perna da frente. Iliopsoas encurtado contribui para a pelve anteriorizada do sway-back. Mais eficaz que o alongamento estático puro (NSCA, 2024).</div><div class="mob-meta"><span class="mob-pill">30 s/lado</span><span class="mob-pill">2 séries</span><span class="mob-pill">Prioridade sway-back</span></div></div></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M3</div></div><div class="mob-body"><span class="mob-name">Rotação de Ombro com Bastão (Shoulder CARs)</span><div class="mob-desc">Com bastão atrás das costas ou livremente (Controlled Articular Rotations), realize rotações controladas do ombro em toda a amplitude disponível. Prepara a articulação glenoumeral para o volume de puxar e empurrar do dia, reduzindo risco de impingimento.</div><div class="mob-meta"><span class="mob-pill">5 círculos lentos/lado</span><span class="mob-pill">2 séries</span><span class="mob-pill">Sem dor</span></div></div></div>
+    <div class="mob-row"><div class="ex-num"><div class="mob-code">M4</div></div><div class="mob-body"><span class="mob-name">Alongamento de Panturrilha Duplo na Parede (Gastroc + Sóleo)</span><div class="mob-desc">Na parede: (1) perna estendida atrás com calcanhar no chão — gastrocnêmio; (2) joelho levemente dobrado — sóleo. ⚠ Panturrilha em recuperação: apenas até o ponto de tensão leve, nunca até a dor. Parte do protocolo de retorno à função do gastrocnêmio.</div><div class="mob-meta"><span class="mob-pill">20 s × 2 posições/lado</span><span class="mob-pill">1 série</span><span class="mob-pill">Sem dor</span></div></div></div>
+  </div>
+  <div class="blk-divider"><div class="blk-div-line"></div><div class="blk-div-txt">em sequência</div><div class="blk-div-line"></div></div>
+  <div class="block">
+    <div class="block-header"><span class="block-icon">💪</span><span class="block-title">Treino Principal — Volume e Resistência</span><span class="block-sub">~57 min · Cadência 2-0-2-0/3-0 · Corpo Todo · Bíceps · Panturrilha · Core</span></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">1A</div></div><div class="ex-body"><span class="ex-name">Puxada Neutra (V-Bar / Pegada Paralela)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Na polia alta com barra V-bar. Puxe até o queixo com cotovelos indo para baixo e para trás. Grande dorsal inferior + redondo menor. A pegada neutra é mais amigável ao ombro — ideal para o volume do sábado. <em>Bloco 1A: carga que permita 15 reps se quiser — parar em 12–15 com controle.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-go">0 s → vai direto ao 1B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">1B</div></div><div class="ex-body"><span class="ex-name">Rosca Concentrada com Halter</span><div class="ex-tags"><span class="etag etag-iso">Isolado</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Sentado, cotovelo apoiado na face interna da coxa. Flexão completa supinando o antebraço. Maior ativação do bíceps por eliminar compensação do deltóide (Schoenfeld, 2021). <em>Bloco 1A: carga leve — sentir a contração máxima no topo e o alongamento controlado na descida.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12/lado</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">2A</div></div><div class="ex-body"><span class="ex-name">Crucifixo Inclinado com Halteres (Chest Fly 30°)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Banco a 30°. Abra os braços em arco amplo sentindo o alongamento do peitoral no ponto mais baixo. Feche em arco sem travar cotovelos. Estímulo de alongamento máximo do peitoral favorece hipertrofia (Schoenfeld &amp; Grgic, 2019). <em>Bloco 1A: halteres muito leves — sentir o alongamento é o objetivo, não a carga.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">15</span></span><span class="int-go">0 s → vai direto ao 2B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">2B</div></div><div class="ex-body"><span class="ex-name">Remada na Polia Baixa (Seated Cable Row)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Sentado na polia baixa com V-bar, puxe em direção ao abdômen superior com cotovelos indo para trás. Tronco estável — sem balançar. Rombóides + trapézio médio + grande dorsal. Padrão horizontal que complementa a puxada vertical do 1A. <em>Bloco 1A: tronco imóvel é obrigatório — se balançar, reduzir a carga.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">3A</div></div><div class="ex-body"><span class="ex-name">Agachamento Sumô com Halter</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span><span class="etag etag-sport">Adutores · Glúteo Médio</span></div><div class="ex-desc">Pés bem abertos com pontas a ~45°. Segure um halter leve-moderado entre as pernas. Desça com joelhos acompanhando a linha dos pés. Adutores, glúteo médio e quadríceps. Adutores são fundamentais nos deslocamentos laterais da altinha. <em>Bloco 1A: aprender a sentir a ativação dos adutores no retorno — não apenas descer e subir.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-go">0 s → vai direto ao 3B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">3B</div></div><div class="ex-body"><span class="ex-name">Panturrilha Bilateral — Cadência Lenta (Calf Raise Excêntrico)</span><div class="ex-tags"><span class="etag etag-iso">Isolado</span><span class="etag etag-c">Bi-set</span><span class="etag etag-warn">Sem peso adicional nas semanas 1–6</span></div><div class="ex-desc">Bilateral (dois pés). Subida em 2 s, descida em 4 s (ênfase excêntrica). ⚠ Sem. 1–6: apenas peso corporal, sem dorsiflexão máxima. Sem. 7–12: peso progressivo. Sem. 13+: amplitude total e carga progressiva. Excêntrico lento é o protocolo mais seguro de recondicionamento do gastrocnêmio.</div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-4-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">15–20</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">4A</div></div><div class="ex-body"><span class="ex-name">Desenvolvimento Unilateral com Halter (Single Arm Press)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Sentado, pressione um halter acima da cabeça com um braço. Exige ativação do core anti-lateral para estabilizar o tronco. Deltóide anterior + médio + tríceps. <em>Bloco 1A: preferencialmente sentado — elimina a compensação lombar. Carga leve que permita manter o tronco perfeitamente vertical.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12/lado</span></span><span class="int-go">0 s → vai direto ao 4B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">4B</div></div><div class="ex-body"><span class="ex-name">Joelhos ao Peito na Barra (regressão do Hanging Leg Raise — Bloco 1A)</span><div class="ex-tags"><span class="etag etag-core">Core</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Suspenso na barra, eleve os joelhos em direção ao peito com controle. Retorne lentamente. <em>Bloco 1A: usar a versão com joelhos flexionados — reduz a demanda de flexores de quadril e facilita a estabilização. A versão com pernas estendidas entra no Bloco 2. Foco em controlar a descida sem balanço.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-2-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">8–10</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">5A</div></div><div class="ex-body"><span class="ex-name">Step-Up com Halter (Subida no Banco)</span><div class="ex-tags"><span class="etag etag-c">Composto</span><span class="etag etag-c">Bi-set</span><span class="etag etag-sport">Funcional · Altinha</span></div><div class="ex-desc">Segurando halteres leves ao lado do corpo, suba no banco com um pé empurrando pelo calcanhar até extensão completa de quadril no topo. Desça lentamente (3 s). ⚠ Foco em glúteo e quadríceps do pé que sobe — carga mínima na panturrilha. <em>Bloco 1A: sem carga ou halteres muito leves. Priorizar o controle da descida excêntrica — essa é a fase de maior adaptação.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">10/lado</span></span><span class="int-go">0 s → vai direto ao 5B</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">5B</div></div><div class="ex-body"><span class="ex-name">Prancha com Toque no Ombro (Plank Shoulder Tap)</span><div class="ex-tags"><span class="etag etag-core">Core</span><span class="etag etag-c">Bi-set</span></div><div class="ex-desc">Na posição de prancha em extensão de cotovelo (ou joelhos no chão — regressão Bloco 1A), toque alternadamente cada ombro com a mão oposta sem deixar o quadril girar. Anti-rotação e estabilidade lombopélvica dinâmica — padrão de estabilização para o toque de bola na altinha. <em>Bloco 1A: use a regressão com joelhos se o quadril girar — controle perfeito antes de progredir.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">ISO</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">8/lado</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+    <div class="ex-row"><div class="ex-num"><div class="num-badge">6</div></div><div class="ex-body"><span class="ex-name">Rosca Scott com Barra W ou Halteres (Preacher Curl)</span><div class="ex-tags"><span class="etag etag-iso">Isolado</span></div><div class="ex-desc">Apoiado no banco scott, realize a flexão de cotovelo com amplitude completa — extensão total no baixo e flexão máxima no topo. Elimina compensação do deltóide, isolando o bíceps em sua posição de maior vantagem mecânica. Encerra o volume semanal de bíceps. <em>Bloco 1A: carga leve que permita a amplitude total sem dor no cotovelo — foco na qualidade da contração.</em></div><div class="ex-stats"><span class="es-pill"><span class="es-label">Séries</span><span class="es-val">3</span></span><span class="es-pill"><span class="es-cad">Cadência</span><span class="es-cad-val">2-0-3-0</span></span><span class="es-pill"><span class="es-label">Reps</span><span class="es-val">12–15</span></span><span class="int-wait">⏱ 60 s</span></div></div></div>
+  </div>
+  <div class="blk-divider"><div class="blk-div-line"></div><div class="blk-div-txt">em sequência</div><div class="blk-div-line"></div></div>
+  <div class="aero-block">
+    <div class="aero-head"><span class="aero-icon">🚴</span><span class="aero-title">Aeróbico Final — Longevidade</span><span class="aero-zone">Zona 2 · 60–70% FCmáx</span></div>
+    <div class="aero-desc">Fechando a semana com Zona 2 — máxima contribuição para longevidade cardiorrespiratória (San Millán &amp; Brooks, Frontiers in Physiology, 2023). Duração: <strong>12–15 minutos.</strong></div>
+    <div class="aero-opts">
+      <div class="aero-opt"><span class="ao-icon">🚴</span><span class="ao-name">Bicicleta Ergométrica</span><span class="ao-desc">Preferencial. Zero impacto articular.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🔄</span><span class="ao-name">Elíptico</span><span class="ao-desc">Ritmo constante, respiração pelo nariz.</span></div>
+      <div class="aero-opt"><span class="ao-icon">🏃</span><span class="ao-name">Esteira</span><span class="ao-desc">Caminhada leve. Ótimo encerramento semanal.</span></div>
+    </div>
+  </div>
+</div>
+<!-- PROTOCOLOS CLINICOS -->
+<div id="clin" class="panel">
+  <div class="day-hero"><div class="day-no-big">Rx</div><div class="day-info"><span class="d-eyebrow">Protocolos Clínicos de Segurança</span><h2>Postura Sway-back &amp; <em>Estiramento de Panturrilha</em></h2></div></div>
+  <div class="clin-card">
+    <h4 class="rose">Postura Sway-back — Protocolo de Correção</h4>
+    <div class="clin-item"><div class="ci-num">1</div><div class="ci-body"><strong>Identificação e Conscientização Postural</strong><span>O sway-back é caracterizado por anteriorização do quadril, retroversão pélvica, hipercifose torácica e hiperextensão de joelhos. Causas: inibição de glúteo máximo/médio e abdominais profundos (Kendall &amp; McCreary, 2005; Page et al., 2010). Ensinar ao aluno o alinhamento neutro de pelve antes de cada sessão.</span></div></div>
+    <div class="clin-item"><div class="ci-num">2</div><div class="ci-body"><strong>Exercícios Prioritários para Correção</strong><span>Fortalecer: glúteo máximo e médio (Hip Thrust, Clamshell, Ponte Unilateral), transverso abdominal (Dead Bug, Prancha, Ab Wheel), extensores torácicos. Mobilizar: iliopsoas, isquiotibiais e torácica. Face Pull é obrigatório em todas as semanas — corrige anteriorização de ombros.</span></div></div>
+    <div class="clin-item"><div class="ci-num">3</div><div class="ci-body"><strong>Monitoramento em Exercícios com Carga Axial</strong><span>Supino: manter coluna neutra (sem hiperlordose). Agachamento: extensão torácica e não anteriorizar excessivamente o tronco. Remada curvada: não hiperfletir a lombar. Desenvolvimento: preferencialmente sentado nas primeiras 8 semanas.</span></div></div>
+    <div class="clin-item"><div class="ci-num">4</div><div class="ci-body"><strong>Sinais de Alerta — Interromper e Avaliar</strong><span>Dor lombar durante/após treino, espasmo lombar, formigamento em MMII, piora postural progressiva. Nesses casos: reduzir carga axial, reforçar Dead Bug e Bird-Dog e encaminhar para fisioterapeuta.</span></div></div>
+  </div>
+  <div class="clin-card">
+    <h4 class="rose">Estiramento de Gastrocnêmio — Protocolo de Retorno Progressivo</h4>
+    <div class="clin-item"><div class="ci-num">1</div><div class="ci-body"><strong>Fase 1 — Semanas 1–6: Proteção e Recondicionamento Conservador</strong><span>Apenas peso corporal. Amplitude parcial. Excêntrico lento (4–5 s na descida) — protocolo de Alfredson (1998), gold-standard validado pela JOSPT (CPG 2024). Ergometria: bicicleta/elíptico preferencial, sem corrida, sem saltos de impacto. Crioterapia (15–20 min) após sessões se houver desconforto residual.</span></div></div>
+    <div class="clin-item"><div class="ci-num">2</div><div class="ci-body"><strong>Fase 2 — Semanas 7–12: Progressão Gradual</strong><span>Amplitude crescente a cada 2 semanas. Carga progressiva leve. Heel Drop Excêntrico Unilateral com amplitude maior. Trote leve nos últimos 2 min do aeróbico — monitorando resposta. Se sem dor por 7 dias seguidos: avançar para Fase 3.</span></div></div>
+    <div class="clin-item"><div class="ci-num">3</div><div class="ci-body"><strong>Fase 3 — Semanas 13–18: Força Plena e Retorno ao Esporte</strong><span>Amplitude total e carga progressiva. Pliometria de baixo impacto (semanas 13–14). Corrida moderada no aeróbico. Saltos da altinha retomados progressivamente a partir da semana 14–16 conforme tolerância.</span></div></div>
+    <div class="clin-item"><div class="ci-num">4</div><div class="ci-body"><strong>Sinais de Alerta — Retroceder uma fase imediatamente</strong><span>Dor durante/após exercício (EVA &gt; 3/10), edema ou calor local pós-treino, pontada durante o movimento. Retornar à fase anterior por 7–10 dias e reavaliar. Re-estiramento ou dor aguda: suspender MMII e encaminhar para avaliação médica.</span></div></div>
+  </div>
+  <div class="clin-card">
+    <h4 class="green">📈 Periodização — 24 Semanas (Schoenfeld + Block Periodization)</h4>
+    <p style="font-size:.75rem;color:var(--muted);margin-bottom:12px;line-height:1.6;">
+      Modelo de <strong style="color:var(--txt);">Periodização por Blocos com Ondulação Intrassemanal (Block + Daily Undulating Periodization)</strong>, baseado em
+      <strong style="color:var(--txt);">Science and Development of Muscle Hypertrophy, 2ª ed.</strong> (Schoenfeld, 2021),
+      Israetel et al. (<em>Renaissance Periodization</em>, 2022) e Kiely (<em>Sports Med</em>, 2018).
+      O ciclo é dividido em <strong style="color:var(--txt);">3 blocos progressivos</strong> com <strong style="color:var(--txt);">apenas 2 deloads estratégicos</strong> —
+      ao final do Bloco 2 (semana 13) e ao encerramento do ciclo (semana 24).
+      Deloads frequentes em praticantes com 4 sessões/semana e volume moderado são desnecessários e
+      interrompem a supercompensação antes que ela atinja seu pico (Schoenfeld, 2021; Israetel &amp; Hoffman, 2022).
+      O gatilho real para deload é a queda de performance, fadiga persistente ou atingimento do MRV
+      (Volume Máximo Recuperável) — e não um calendário rígido.
+    </p>
+    <div class="prog-wrap">
+      <table class="prog-tbl">
+        <thead><tr><th>Semanas</th><th>Bloco</th><th>Ênfase</th><th>Séries × Reps / Carga</th><th>RPE / RIR</th><th>Objetivo Central</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>1–4</strong></td>
+            <td style="color:var(--teal);font-weight:500;">Bloco 1A — Adaptação</td>
+            <td>Técnica + ativação neuromuscular + correção sway-back + reabilitação panturrilha (Fase 1)</td>
+            <td>3 séries · 12–15 reps · 60–65% 1RM · Panturrilha: peso corporal, amplitude parcial</td>
+            <td>RPE 6–7 · RIR 3–4</td>
+            <td>Dominar a execução de cada exercício. Ativar glúteo, core e extensores torácicos (sway-back). Sem falha — qualidade e consciência corporal são o objetivo desta fase.</td>
+          </tr>
+          <tr>
+            <td><strong>5–8</strong></td>
+            <td style="color:var(--teal);font-weight:500;">Bloco 1B — Consolidação</td>
+            <td>Progressão de carga + hipertrofia inicial + continuidade da reabilitação (Fase 1 → 2)</td>
+            <td>3 séries · 10–12 reps · 65–72% 1RM · Panturrilha: iniciar carga leve (sem. 7+)</td>
+            <td>RPE 7 · RIR 2–3</td>
+            <td>Aumentar cargas 2,5–5% quando atingir o topo da faixa de reps com boa técnica. Sentir esforço moderado-alto. Introduzir pliometria muito leve (semana 7–8). Panturrilha: amplitude e carga progressivas.</td>
+          </tr>
+          <tr>
+            <td><strong>9–12</strong></td>
+            <td style="color:var(--gold);font-weight:500;">Bloco 2A — Hipertrofia Moderada</td>
+            <td>Sobrecarga progressiva + aumento de volume + sport-specific crescente</td>
+            <td>3–4 séries · 8–12 reps · 72–78% 1RM · Panturrilha: excêntrico unilateral pleno (Fase 2)</td>
+            <td>RPE 7–8 · RIR 2</td>
+            <td>Progressão de carga semanal. Sentir esforço real nas últimas 2 reps — próximo da falha sem atingi-la. Bi-sets no ritmo pleno. Pliometria moderada (semana 10+). Altinha mais integrada ao treino.</td>
+          </tr>
+          <tr>
+            <td><strong>13</strong></td>
+            <td style="color:var(--muted);font-weight:500;">Deload 1 — Estratégico</td>
+            <td>Recuperação ativa após 12 semanas contínuas de progressão</td>
+            <td>2–3 séries · 12–15 reps · 50–55% 1RM · Manter mobilidade e aeróbico</td>
+            <td>RPE 4–5 · RIR 5+</td>
+            <td>Única semana de recuperação real do Bloco 1. Reduzir volume em ~40%. Manter os padrões motores sem gerar estresse. Permite supercompensação máxima para o Bloco 3 de alta intensidade.</td>
+          </tr>
+          <tr>
+            <td><strong>14–17</strong></td>
+            <td style="color:var(--rose);font-weight:500;">Bloco 3A — Hipertrofia Avançada</td>
+            <td>Alta intensidade + força máxima funcional + pliometria plena</td>
+            <td>4 séries · 6–10 reps · 80–85% 1RM · Panturrilha: amplitude total + carga progressiva (Fase 3)</td>
+            <td>RPE 8–9 · RIR 1–2</td>
+            <td>Máxima intensidade do ciclo. Aproximar-se da falha nas últimas séries. Box jump pleno. Retorno progressivo aos saltos da altinha. Panturrilha: amplitude e carga máximas do ciclo.</td>
+          </tr>
+          <tr>
+            <td><strong>18–20</strong></td>
+            <td style="color:var(--rose);font-weight:500;">Bloco 3B — Potência e Performance</td>
+            <td>Transferência esportiva máxima + consolidação de força + cardio integrado</td>
+            <td>3–4 séries · 5–8 reps (força) alternando com 12–15 reps (hipertrofia) · 78–85% 1RM</td>
+            <td>RPE 8 · RIR 1–2</td>
+            <td>Ondulação intrassemanal: dias de força (6–8 reps, cargas pesadas) e dias de hipertrofia (12–15 reps, moderado). Máxima transferência para a altinha. Corrida progressiva no aeróbico final.</td>
+          </tr>
+          <tr>
+            <td><strong>21–23</strong></td>
+            <td style="color:var(--green);font-weight:500;">Bloco 4 — Manutenção e Longevidade</td>
+            <td>Consolidar ganhos + saúde + autonomia + aptidão cardiorrespiratória</td>
+            <td>3 séries · 8–12 reps · 75–80% 1RM · Volume levemente reduzido em relação ao pico</td>
+            <td>RPE 7 · RIR 2–3</td>
+            <td>Manter força e massa muscular conquistadas. Reduzir volume ~15% em relação ao Bloco 3 sem perda de intensidade. Foco em saúde articular, cardiorrespiratório e bem-estar a longo prazo.</td>
+          </tr>
+          <tr>
+            <td><strong>24</strong></td>
+            <td style="color:var(--muted);font-weight:500;">Deload 2 + Reteste — Encerramento</td>
+            <td>Recuperação final + avaliação de resultados + planejamento do próximo ciclo</td>
+            <td>2 séries · 15 reps · 50% 1RM · Mobilidade + aeróbico preservados</td>
+            <td>RPE 4 · RIR 5+</td>
+            <td>Reteste de força (1RM estimado), avaliação postural (sway-back), teste de panturrilha (RTP pleno) e VO₂ estimado. Planejar o próximo ciclo com base nos dados coletados.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:12px;padding:10px 14px;background:rgba(91,184,196,.06);border:1px solid rgba(91,184,196,.15);border-radius:6px;">
+      <p style="font-size:.74rem;color:var(--muted-light);line-height:1.7;"><strong style="color:var(--teal);">⚡ Por que apenas 2 deloads em 24 semanas?</strong><br>
+      Schoenfeld (2021) e Israetel &amp; Hoffman (Renaissance Periodization, 2022) são claros: deloads frequentes em praticantes com volume moderado (4 dias/semana, 3 séries/exercício) <em>interrompem a supercompensação antes do pico</em> e reduzem o ganho total de massa e força no ciclo. O deload só é fisiologicamente necessário quando há sinais objetivos de fadiga acumulada (queda de performance de ≥5%, insônia, irritabilidade, dor articular persistente) ou quando o MRV é atingido — o que para o perfil do Nélio ocorre aproximadamente na semana 12–13 e no encerramento do ciclo. Entre esses pontos, a autorregulação por RPE/RIR é suficiente para gerenciar a fadiga sessão a sessão.</p>
+    </div>
+    <p style="font-size:.72rem;color:var(--muted);margin-top:10px;line-height:1.6;opacity:.7;">Schoenfeld, B.J. <em>Science and Development of Muscle Hypertrophy</em>, 2ª ed., Human Kinetics, 2021 · Israetel M. &amp; Hoffman J. <em>Scientific Principles of Hypertrophy Training</em>, Renaissance Periodization, 2022 · Kiely J. <em>Sports Medicine</em>, 2018 (Periodization Theory) · Schoenfeld et al. <em>J Strength Cond Res</em>, 2017 · ACSM Guidelines, 2022</p>
+  </div>
+  <div class="alert-box">
+    <h4>🚫 Exercícios Contraindicados ou com Restrição — Nélio Ernani</h4>
+    <ul>
+      <li><strong>Good Morning com Barra (Sway-back):</strong> Flexão de tronco com carga axial potencializa a hiperlordose lombar — contraindicado enquanto houver desvio postural significativo.</li>
+      <li><strong>Corrida, Trote e Saltos de Alto Impacto (Fase 1 e 2 — Panturrilha):</strong> Até a semana 12, sem corrida nem saltos sem amortecimento adequado. Progressão obrigatória antes do impacto.</li>
+      <li><strong>Levantamento Terra com Carga Alta (Semanas 1–6 — Sway-back):</strong> Evitar deadlift convencional pesado até consolidar o controle lombo-pélvico. Substituir por Stiff com halteres.</li>
+      <li><strong>Panturrilha com Carga Alta em Pé (Fase 1):</strong> Até a semana 6, apenas peso corporal e amplitude reduzida. Nenhuma carga adicional.</li>
+      <li><strong>Hiperextensão Lombar no Banco Romano:</strong> Agrava o sway-back ao reforçar a hiperlordose. Substituir por Bird-Dog e Dead Bug.</li>
+      <li><strong>Avanço com Passada Longa e Calcanhar Levantado (Panturrilha):</strong> Impõe dorsiflexão extrema na perna traseira — contraindicado até a Fase 2 de recuperação.</li>
+    </ul>
+  </div>
+  <div class="source">
+    <strong>Referências Científicas:</strong><br>
+    Schoenfeld, B.J. <em>Science and Development of Muscle Hypertrophy</em>, 2ª ed. Human Kinetics, 2021 · ACSM <em>Guidelines for Exercise Testing and Prescription</em>, 11ª ed., 2022 · NSCA <em>Essentials of Strength Training and Conditioning</em>, 4ª ed., 2024 · JOSPT Clinical Practice Guidelines — Calf Strain, 2024 · Alfredson H. et al. <em>Am J Sports Med</em>, 1998 · Contreras B. et al. <em>J Strength Cond Res</em>, 2015 · Kendall F.P. &amp; McCreary E.K. <em>Muscles: Testing and Function with Posture and Pain</em>, 5ª ed., 2005 · Page P. et al. <em>Assessment and Treatment of Muscle Imbalance</em>, 2010 · Behm D. et al. <em>Sports Medicine</em>, 2021 · Escamilla R. et al. <em>Med Sci Sports Exerc</em>, 2006 · McGill S. <em>Low Back Disorders</em>, 3ª ed., 2015 · San Millán I. &amp; Brooks G. <em>Frontiers in Physiology</em>, 2023
+  </div>
+</div>
+
+</div><!-- /page -->
+<script>
+function go(id,el){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.nbtn').forEach(function(b){b.classList.remove('on');});
+  document.getElementById(id).classList.add('on');
+  if(el)el.classList.add('on');
+  var nav=document.getElementById('navArea');
+  var offset=nav.getBoundingClientRect().top+window.scrollY-4;
+  if(window.scrollY>offset+60){window.scrollTo({top:offset,behavior:'smooth'});}
+}
+window.addEventListener('scroll',function(){
+  var btt=document.getElementById('btt');
+  if(btt)btt.classList.toggle('vis',window.scrollY>500);
+});
+</script>
+</body>
+</html>
